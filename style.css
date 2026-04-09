@@ -1,0 +1,372 @@
+:root {
+    --bg-color-1: #0f172a;
+    --bg-color-2: #1e1b4b;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #6366f1;
+    --accent-hover: #4f46e5;
+    --input-bg: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2));
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.background-animation {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+    animation: rotateBg 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotateBg {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.container {
+    width: 100%;
+    max-width: 1300px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+}
+
+@media (max-width: 900px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 0.5rem;
+}
+
+/* UI Controls Left Side */
+.control-group {
+    margin-bottom: 1.5rem;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.file-input {
+    width: 100%;
+    padding: 0.5rem;
+    background: var(--input-bg);
+    border: 1px dashed rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.toggle-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #334155;
+    transition: .3s;
+    border-radius: 24px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.manual-time {
+    display: none;
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--input-bg);
+    color: white;
+}
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.selection-map {
+    height: 200px;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--glass-border);
+}
+
+textarea#addressInput {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--input-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+.grid-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+.input-wrap {
+    display: flex;
+    flex-direction: column;
+}
+.input-wrap span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+.grid-inputs input {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--input-bg);
+    color: white;
+    font-size: 0.85rem;
+}
+
+.action-btn, .download-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.action-btn {
+    background: #334155;
+    color: white;
+}
+.action-btn:hover {
+    background: #475569;
+}
+.download-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+}
+.download-btn:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-2px);
+}
+.download-btn:active {
+    transform: translateY(0);
+}
+
+
+/* Right Side Export Area constraints */
+.export-container {
+    width: 100%;
+    background: #222;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.1);
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base style message */
+.export-container::before {
+    content: "Silakan unggah foto latar belakang di sebelah kiri.";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    width: 80%;
+    z-index: 1;
+}
+.export-container.has-image::before {
+    display: none;
+}
+.export-container.has-image {
+    min-height: auto;
+}
+
+.photo-frame {
+    position: relative;
+    width: 100%;
+}
+
+.photo-frame > img#bgImage {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: none;
+    z-index: 2;
+}
+
+/* Overlays Layering */
+.overlay {
+    position: absolute;
+    z-index: 10;
+}
+
+
+
+.minimap-overlay {
+    bottom: 1em;
+    left: 1em;
+    width: 10em;
+    height: 10em; /* Bentuk Kotak 1:1 */
+    opacity: 0.85; /* Transparansi sedikit sesuai permintaan */
+    border: 0.15em solid white;
+    border-radius: 0.4em;
+    box-shadow: 0.1em 0.1em 0.4em rgba(0,0,0,0.8);
+    background: #ccc;
+    overflow: hidden;
+}
+
+/* Make Leaflet maps in minimap hide zoom controls */
+.minimap-overlay .leaflet-control-container {
+    display: none !important; 
+}
+
+.mini-map {
+    width: 100%;
+    height: 100%;
+}
+
+.google-logo {
+    position: absolute;
+    bottom: 0.2em;
+    left: 0.3em;
+    width: 3.5em;
+    height: 1.2em;
+    z-index: 1000;
+}
+
+.text-overlay {
+    bottom: 1em;
+    right: 1em;
+    text-align: right;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.2;
+    max-width: 60%;
+    word-wrap: break-word;
+    /* Efek bayangan tegas berbasis em agar proporsional */
+    text-shadow: 
+        0.05em 0.05em 0.1em black,
+        -0.05em -0.05em 0.1em black,
+        -0.05em 0.05em 0.1em black,
+        0.05em -0.05em 0.1em black,
+        0.1em 0.1em 0.3em rgba(0,0,0,0.8);
+}
+
+.row-1 { font-size: 1.25em; font-weight: 500; margin-bottom: 0.1em; }
+.row-2 { font-size: 1.1em; font-weight: bold; margin-bottom: 0.4em; }
+.row-address { font-size: 1em; line-height: 1.3; margin-bottom: 0.3em; }
+.row-meta { font-size: 0.9em; line-height: 1.2; }

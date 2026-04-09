@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timestamp Camera Pro</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container glass-panel">
+        <header>
+            <h1>Timestamp Camera Pro</h1>
+            <p>Watermark foto Anda dengan lokasi, peta minimap, dan data GPS real-time.</p>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Side: Controls -->
+            <section class="card controls-section">
+                
+                <div class="control-group">
+                    <label>1. Unggah Foto Latar Belakang</label>
+                    <input type="file" id="photoUpload" accept="image/*" class="file-input">
+                </div>
+
+                <div class="control-group">
+                    <label>2. Atur Waktu</label>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Auto (Live)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="manualTimeToggle">
+                            <span class="slider"></span>
+                        </label>
+                        <span class="toggle-label">Isi Manual</span>
+                    </div>
+                    <input type="datetime-local" id="manualTimeInput" step="1" class="manual-time">
+                </div>
+
+                <div class="control-group">
+                    <label>3. Peta & Sinkronisasi Alamat</label>
+                    <div id="selectionMap" class="selection-map"></div>
+                    <button id="getLocationBtn" class="action-btn">📍 Deteksi Lokasi Saat Ini</button>
+                    
+                    <label style="margin-top:0.8rem; display:block;">Alamat Tercetak:</label>
+                    <textarea id="addressInput" rows="3" placeholder="Pilih rute peta atau ketik alamat disini..."></textarea>
+                </div>
+
+                <div class="control-group">
+                    <label>4. Metadata Tambahan (Opsional/Dummy)</label>
+                    <div class="grid-inputs">
+                        <div class="input-wrap">
+                            <span>Arah:</span>
+                            <input type="text" id="bearingInput" value="286° W">
+                        </div>
+                        <div class="input-wrap">
+                            <span>Alt:</span>
+                            <input type="text" id="altitudeInput" value="Altitude:234.2m">
+                        </div>
+                        <div class="input-wrap">
+                            <span>Spd:</span>
+                            <input type="text" id="speedInput" value="Speed:0.0km/h">
+                        </div>
+                        <div class="input-wrap">
+                            <span>Idx:</span>
+                            <input type="text" id="indexInput" value="Index number: 47">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="downloadBtn" class="download-btn">⬇️ Generate & Download Foto</button>
+
+            </section>
+
+            <!-- Right Side: Preview Display -->
+            <section class="card preview-section">
+                <h2>Area Pratinjau Fotomu</h2>
+                <div class="export-container" id="exportArea">
+                    <div class="photo-frame" id="photoFrame">
+                        <img id="bgImage" src="" alt="Background">
+                        
+                        <!-- Overlay elements -->
+
+                        <div class="overlay minimap-overlay">
+                            <div id="miniMap" class="mini-map"></div>
+                            <div class="google-logo">
+                                <svg viewBox="0 0 272 92" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                  <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+                                  <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+                                  <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13V65h-.32c-2.29 2.88-6.64 5.36-11.68 5.36-11.08 0-21.08-9.66-21.08-22.18s10-22.18 21.08-22.18c5.04 0 9.39 2.48 11.68 5.27h.32v-4.93h9.25zm-9.04 20.84c0-7.82-5.21-13.44-11.68-13.44s-11.96 5.63-11.96 13.44c0 7.73 5.46 13.44 11.96 13.44s11.68-5.71 11.68-13.44z"/>
+                                  <path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/>
+                                  <path fill="#EA4335" d="M262.01 54.54l7.56 5.04c-2.4 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
+                                  <path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.96-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.5-.01z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="overlay text-overlay">
+                            <div id="overlayTime" class="row-1">--</div>
+                            <div id="overlayBearing" class="row-2">286° W</div>
+                            <div id="overlayAddress" class="row-address">Alamat akan<br>muncul di sini</div>
+                            <div id="overlayAltitude" class="row-meta">Altitude:234.2m</div>
+                            <div id="overlaySpeed" class="row-meta">Speed:0.0km/h</div>
+                            <div id="overlayIndex" class="row-meta">Index number: 47</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Leaflet & html2canvas -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Custom script -->
+    <script src="script.js"></script>
+</body>
+</html>
